@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Παπαδιαμάντης, βίος</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="stage-wrap">
+    <main id="mainView" aria-labelledby="main-title" aria-describedby="screen-reader-help">
+      <div id="app-content">
+        <p id="screen-reader-help" class="visually-hidden">Χρησιμοποίησε το πλήκτρο Tab για μετάβαση στα διαδραστικά στοιχεία και Enter ή κενό για ενεργοποίηση. Πάτησε Escape για να κλείσεις τα αναδυόμενα παράθυρα.</p>
+
+        <header id="top-bar" class="app-header">
+          <div class="title-region">
+            <h1 id="main-title" class="itemTitle">Παπαδιαμάντης, βίος</h1>
+          </div>
+          <nav class="nav-region" aria-label="Πληροφορίες μαθησιακού αντικειμένου">
+            <button class="icon-button info-toggle" type="button" aria-label="Άνοιγμα στοιχείων μαθησιακού αντικειμένου" aria-haspopup="dialog" aria-controls="info-modal" aria-expanded="false">
+              <span aria-hidden="true">i</span>
+            </button>
+          </nav>
+        </header>
+
+        <section class="content-area" aria-label="Διαδραστική χρονογραμμή">
+          <div class="intro-row">
+            <div class="intro-copy">
+              <p>Εξερεύνησε σημαντικούς σταθμούς του βίου και του έργου του Αλέξανδρου Παπαδιαμάντη.</p>
+              <p class="intro-hint"><span aria-hidden="true">●</span> Επίλεξε έναν σταθμό για περισσότερες πληροφορίες.</p>
+            </div>
+            <div class="legend" aria-label="Υπόμνημα">
+              <span><i class="legend-dot life"></i> Βίος</span>
+              <span><i class="legend-dot work"></i> Έργο</span>
+              <span><i class="legend-dot career"></i> Πορεία</span>
+            </div>
+          </div>
+
+          <div class="timeline-shell">
+            <div class="timeline-line" aria-hidden="true"></div>
+            <div id="timeline" class="timeline" role="list" aria-label="Σταθμοί χρονογραμμής"></div>
+          </div>
+
+          <div class="bottom-row">
+            <section id="detail-panel" class="detail-panel" aria-live="polite" aria-labelledby="detail-year">
+              <div class="detail-marker" aria-hidden="true"></div>
+              <div class="detail-content">
+                <span id="detail-type" class="detail-type">Βίος</span>
+                <h2 id="detail-year">1851</h2>
+                <p id="detail-text">γέννηση (Σκιάθος)</p>
+              </div>
+            </section>
+
+            <section class="research-card" aria-labelledby="research-title">
+              <div class="research-heading">
+                <div>
+                  <span class="eyebrow">Δική σου έρευνα</span>
+                  <h2 id="research-title">Πρόσθεσε δύο ακόμη σταθμούς</h2>
+                </div>
+                <div class="research-actions">
+                  <button id="save-notes" class="text-button primary" type="button">Αποθήκευση</button>
+                  <button id="reset-notes" class="text-button secondary" type="button">Επαναφορά</button>
+                </div>
+              </div>
+              <div class="note-grid">
+                <label>
+                  <span>1ος σταθμός</span>
+                  <input id="station-one" type="text" maxlength="100" placeholder="Χρονολογία – γεγονός">
+                </label>
+                <label>
+                  <span>2ος σταθμός</span>
+                  <input id="station-two" type="text" maxlength="100" placeholder="Χρονολογία – γεγονός">
+                </label>
+              </div>
+              <p id="save-feedback" class="save-feedback" role="status">Οι σημειώσεις αποθηκεύονται μόνο σε αυτή τη συσκευή.</p>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <section id="info-modal" class="modal-layer" aria-labelledby="info-title" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-window" role="document">
+          <button class="modal-close" type="button" aria-label="Κλείσιμο πληροφοριών" data-close-modal><span aria-hidden="true">×</span></button>
+          <div class="info-card">
+            <h2 id="info-title" class="pageTitle"><strong>Στοιχεία μαθησιακού αντικειμένου</strong></h2>
+            <img alt="ΕΣΠΑ 2021-2027, με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης" class="espa-logo" src="assets/img/espa.jpeg">
+            <div class="credits-text">
+              <p>
+                <i>
+                  Το παρόν αναπτύχθηκε στο πλαίσιο της Πράξης «Συγγραφή, Αξιολόγηση και Ένταξη διδακτικών βιβλίων στο
+                  Μητρώο Διδακτικών Βιβλίων και στην Ψηφιακή Βιβλιοθήκη Διδακτικών Βιβλίων» με κωδικό ΟΠΣ (MIS) 6010165,
+                  του Προγράμματος «Ανθρώπινο Δυναμικό και Κοινωνική Συνοχή 2021-2027» που υλοποιείται από το Ινστιτούτο
+                  Εκπαιδευτικής Πολιτικής και συγχρηματοδοτείται από το Ευρωπαϊκό Κοινωνικό Ταμείο.
+                </i>
+                <br><br>
+                <span class="object-title"><b>Τίτλος μαθησιακού αντικειμένου:</b> Παπαδιαμάντης, βίος</span><br>
+                <b>Νεοελληνική Λογοτεχνία (Β΄ Λυκείου - Γενικής Παιδείας)</b><br><br>
+                <span class="credits-heading"><b>Συντελεστές</b></span><br>
+                Δημιουργία: Αλεξία-Φωτεινή Σταμούλη<br>
+                Ανάπτυξη / τεχνική υλοποίηση: Μάριος Ραφαήλ Στίνης<br><br>
+                <b>Έκδοση:</b> 1.0 &nbsp;&nbsp;&nbsp;&nbsp; <b>Εκδόσεις:</b> 24γράμματα &nbsp;&nbsp;&nbsp;&nbsp; <b>Ημερομηνία:</b> 30/07/2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Καπηλειό</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main id="mainView" aria-labelledby="main-title" aria-describedby="screen-reader-help">
+    <div id="app-content">
+      <p id="screen-reader-help" class="visually-hidden">Χρησιμοποίησε το πλήκτρο Tab για μετάβαση στα διαδραστικά στοιχεία και Enter ή κενό για ενεργοποίηση. Στα αναδυόμενα παράθυρα χρησιμοποίησε Tab και Shift μαζί με Tab για μετακίνηση και Escape για κλείσιμο.</p>
+
+      <header id="top-bar" class="app-header">
+        <div class="title-region">
+          <h1 id="main-title" class="itemTitle">Καπηλειό</h1>
+        </div>
+        <nav class="nav-region" aria-label="Πλοήγηση μαθησιακού αντικειμένου">
+          <div class="nav-inner">
+            <button class="btn actionbtn info-toggle" type="button" aria-label="Άνοιγμα στοιχείων μαθησιακού αντικειμένου" aria-haspopup="dialog" aria-controls="info-modal" aria-expanded="false" aria-describedby="screen-reader-help">
+              <span aria-hidden="true">i</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <section class="cma-content content-area" aria-label="Ινφογράφημα καπηλειού">
+        <div class="content-card infographic-box">
+          <div class="instruction-strip">
+            <span class="instruction-mark" aria-hidden="true">◆</span>
+            <p>Το καπηλειό είναι ένα συχνό σκηνικό σε λογοτεχνικά έργα καθώς αποτελεί τόπο συγκέντρωσης και κοινωνικής επαφής των χαρακτήρων και ευκαιρία για τον λογοτέχνη να δείξει την αλληλεπίδρασή τους και τις κοινωνικές αξίες κάθε εποχής. <b>Διάβασε τα αποσπάσματα και εντόπισε ανάλογα στοιχεία.</b></p>
+          </div>
+
+          <div class="infographic-layout">
+            <div class="scene-panel">
+              <div class="scene-heading">
+                <span class="scene-word">καπηλειό</span>
+                <span class="scene-note">19ος αιώνας</span>
+              </div>
+              <div class="scene-frame">
+                <img class="scene-image" src="assets/img/kapileio_scene.svg" alt="Εικονογραφημένη σκηνή καπηλειού του 19ου αιώνα με θαμώνες, τραπέζια, βαρέλια και ζεστό φωτισμό.">
+                <button class="scene-hotspot hotspot-1" type="button" data-excerpt="xrysoxou" aria-label="Άνοιγμα πρώτου αποσπάσματος"><span>1</span></button>
+                <button class="scene-hotspot hotspot-2" type="button" data-excerpt="skampardoni" aria-label="Άνοιγμα δεύτερου αποσπάσματος"><span>2</span></button>
+                <button class="scene-hotspot hotspot-3" type="button" data-excerpt="kousathanas" aria-label="Άνοιγμα τρίτου αποσπάσματος"><span>3</span></button>
+              </div>
+            </div>
+
+            <div class="excerpt-panel" role="list" aria-label="Τίτλοι αποσπασμάτων">
+              <button class="excerpt-button" type="button" data-excerpt="xrysoxou" role="listitem" aria-haspopup="dialog" aria-controls="excerpt-modal">
+                <span class="excerpt-square">1</span>
+                <span class="excerpt-copy"><small>Χρυσοχόου Ιφιγένεια</small><strong>Ξεριζωμένη Γενιά</strong><em>Πρόσφυγες, πάγκοι και βαρέλια</em></span>
+              </button>
+              <button class="excerpt-button" type="button" data-excerpt="skampardoni" role="listitem" aria-haspopup="dialog" aria-controls="excerpt-modal">
+                <span class="excerpt-square">2</span>
+                <span class="excerpt-copy"><small>Μαρία Σκαμπαρδώνη</small><strong>Μέσα στο καπηλειό</strong><em>Μοναξιά, ποτό και μονολόγος</em></span>
+              </button>
+              <button class="excerpt-button" type="button" data-excerpt="kousathanas" role="listitem" aria-haspopup="dialog" aria-controls="excerpt-modal">
+                <span class="excerpt-square">3</span>
+                <span class="excerpt-copy"><small>Κουσαθανάς, Παναγιώτης</small><strong>Μποϊλές ο Μποϊκλής</strong><em>Ταβέρνα, ρετσίνα και θαμώνες</em></span>
+              </button>
+              <p class="tap-note">Πάτησε έναν τίτλο ή έναν αριθμημένο δείκτη στην εικόνα.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="excerpt-modal" class="modal-layer" aria-labelledby="excerpt-title" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+      <div class="modal-backdrop" data-close-excerpt></div>
+      <div class="modal-window excerpt-window" role="document">
+        <button class="modal-close" type="button" aria-label="Κλείσιμο αποσπάσματος" data-close-excerpt><span aria-hidden="true">×</span></button>
+        <div class="excerpt-modal-card">
+          <div class="excerpt-modal-heading">
+            <span id="excerpt-number" class="modal-number">1</span>
+            <div>
+              <div id="excerpt-meta" class="excerpt-meta"></div>
+              <h2 id="excerpt-title" class="excerpt-title"></h2>
+            </div>
+            <span id="page-indicator" class="page-indicator" aria-live="polite">1 / 1</span>
+          </div>
+          <div class="excerpt-body">
+            <div id="excerpt-page" class="excerpt-page"></div>
+          </div>
+          <div class="excerpt-footer">
+            <button id="prev-page" class="slider-button" type="button" aria-label="Προηγούμενη σελίδα"><span aria-hidden="true">‹</span></button>
+            <div id="excerpt-source" class="excerpt-source"></div>
+            <button id="next-page" class="slider-button" type="button" aria-label="Επόμενη σελίδα"><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="info-modal" class="modal-layer" aria-labelledby="info-title" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-window" role="document">
+        <button class="modal-close" type="button" aria-label="Κλείσιμο πληροφοριών" data-close-modal><span aria-hidden="true">×</span></button>
+        <div class="info-card">
+          <h2 id="info-title" class="pageTitle"><strong>Στοιχεία μαθησιακού αντικειμένου</strong></h2>
+          <img alt="ΕΣΠΑ 2021-2027, με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης" class="espa-logo" src="assets/img/espa.jpeg">
+          <div class="pageText credits-text">
+            <p>
+              <i>
+                Το παρόν αναπτύχθηκε στο πλαίσιο της Πράξης «Συγγραφή, Αξιολόγηση και Ένταξη διδακτικών βιβλίων στο
+                Μητρώο Διδακτικών Βιβλίων και στην Ψηφιακή Βιβλιοθήκη Διδακτικών Βιβλίων» με κωδικό ΟΠΣ (MIS) 6010165,
+                του Προγράμματος «Ανθρώπινο Δυναμικό και Κοινωνική Συνοχή 2021-2027» που υλοποιείται από το Ινστιτούτο
+                Εκπαιδευτικής Πολιτικής και συγχρηματοδοτείται από το Ευρωπαϊκό Κοινωνικό Ταμείο.
+              </i>
+              <br><br>
+              <span class="object-title"><b>Τίτλος μαθησιακού αντικειμένου:</b> Καπηλειό</span><br>
+              <b>Νεοελληνική Λογοτεχνία (Β΄ Λυκείου - Γενικής Παιδείας)</b><br>
+              <span class="credits-heading"><b>Συντελεστές</b></span><br>
+              <b>Σύλληψη:</b> Δήμητρα Κιούση, Μαρία Ξέστερνου, Αλεξία-Φωτεινή Σταμούλη<br>
+              <b>Επιστημονική υπεύθυνη ψηφιακού εμπλουτισμού, παιδαγωγική τεκμηρίωση:</b> Μαρία Ξέστερνου<br>
+              <b>Ανάπτυξη / τεχνική υλοποίηση:</b> Μάριος Ραφαήλ Στίνης<br><br>
+              <b>Έκδοση:</b> 1.1 &nbsp;&nbsp;&nbsp;&nbsp; <b>Εκδόσεις:</b> 24γράμματα &nbsp;&nbsp;&nbsp;&nbsp; <b>Ημερομηνία:</b> 30/07/2026
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
