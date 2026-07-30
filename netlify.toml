@@ -4,6 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  PSMA_OUTPUT_DIR = "dist"
 
 [functions."refresh-site"]
   schedule = "@hourly"

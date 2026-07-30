@@ -76,6 +76,7 @@ npm run dev
 Δεν απαιτούνται εξωτερικά npm packages.
 
 Η δοκιμαστική διεύθυνση εμφανίζεται στο terminal, συνήθως `http://localhost:4173`.
+Στα τοπικά builds, το παραγόμενο site γράφεται στον προσωρινό φάκελο του συστήματος ώστε να μη συγχρονίζεται από το Nextcloud. Στο Netlify το `PSMA_OUTPUT_DIR=dist` δημιουργεί το απαιτούμενο publish directory μόνο μέσα στο προσωρινό cloud build.
 
 ## Αυτόματη ενημέρωση από Nextcloud
 
