@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <header></header>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="" />
+  <title></title>
+
+  <link rel="stylesheet" href="./index.css" />
+  <link rel="stylesheet" href="./buttonstyle.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app-config.js" defer></script>
+</head>
+
+<body>
+  <div class="bar">
+    <div class="header-left">
+      <button
+        class="icon-button question"
+        id="openGuideButton"
+        aria-label="Άνοιγμα οδηγιών"
+        aria-haspopup="dialog"
+        aria-controls="guideModal"
+        type="button"
+      >
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="white" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="none" />
+          <text x="12" y="17" font-size="14" text-anchor="middle" fill="white" font-family="sans-serif">?</text>
+        </svg>
+      </button>
+    </div>
+
+    <h1 class="title" data-app-title></h1>
+
+    <div class="buttons">
+      <button
+        class="icon-button sound-toggle"
+        id="soundToggleButton"
+        aria-label="Σίγαση ήχων"
+        aria-pressed="false"
+        type="button"
+      >
+        <svg
+          id="soundOnIcon"
+          viewBox="0 0 24 24"
+          width="32"
+          height="32"
+          fill="none"
+          stroke="white"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M11 5L6 9H3v6h3l5 4z" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18 6a8.5 8.5 0 0 1 0 12" />
+        </svg>
+        <svg
+          id="soundOffIcon"
+          viewBox="0 0 24 24"
+          width="32"
+          height="32"
+          fill="none"
+          stroke="white"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M11 5L6 9H3v6h3l5 4z" />
+          <line x1="17" y1="9" x2="21" y2="15" />
+          <line x1="21" y1="9" x2="17" y2="15" />
+        </svg>
+      </button>
+
+      <button
+        class="icon-button info"
+        id="openInfoButton"
+        aria-label="Άνοιγμα πληροφοριών"
+        aria-haspopup="dialog"
+        aria-controls="infoModal"
+        type="button"
+      >
+        <svg viewBox="0 0 24 24" width="50" height="32" fill="white" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2" fill="none" />
+          <text x="12" y="17" font-size="14" text-anchor="middle" fill="white" font-family="sans-serif">i</text>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="guideModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle" hidden>
+    <div class="modal-content">
+      <h2 id="guideModalTitle" class="visually-hidden">Οδηγίες</h2>
+      <button
+        class="close-button"
+        id="closeGuideButton"
+        aria-label="Κλείσιμο οδηγιών"
+        type="button"
+      >
+        <svg viewBox="0 0 24 22" width="28" height="28" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <iframe src="guide.html" title="Οδηγίες δραστηριότητας" style="width:100%; height:720px; border:none;"></iframe>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" hidden>
+    <div class="modal-content">
+      <h2 id="infoModalTitle" class="visually-hidden">Πληροφορίες</h2>
+      <button
+        class="close-button"
+        id="closeInfoButton"
+        aria-label="Κλείσιμο πληροφοριών"
+        type="button"
+      >
+        <svg viewBox="0 0 24 22" width="28" height="28" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <iframe src="info.html" title="Πληροφορίες δραστηριότητας" style="width:100%; height:720px; border:none;"></iframe>
+    </div>
+  </div>
+
+  <iframe id="activityFrame" class="myclass" scrolling="auto" src="activity.html" title="Εργασίες στο σπίτι"></iframe>
+
+  <script>
+    const soundToggleButton = document.getElementById("soundToggleButton");
+    const soundOnIcon = document.getElementById("soundOnIcon");
+    const soundOffIcon = document.getElementById("soundOffIcon");
+    const activityFrame = document.getElementById("activityFrame");
+    const openGuideButton = document.getElementById("openGuideButton");
+    const openInfoButton = document.getElementById("openInfoButton");
+    const closeGuideButton = document.getElementById("closeGuideButton");
+    const closeInfoButton = document.getElementById("closeInfoButton");
+    const guideModal = document.getElementById("guideModal");
+    const infoModal = document.getElementById("infoModal");
+    const SOUND_PREF_KEY = "ask1_sound_muted";
+    let activeModal = null;
+    let modalReturnFocus = null;
+
+    function getMutedState() {
+      return localStorage.getItem(SOUND_PREF_KEY) === "true";
+    }
+
+    function updateSoundButton(isMuted) {
+      soundToggleButton.setAttribute("aria-pressed", String(isMuted));
+      soundToggleButton.setAttribute("aria-label", isMuted ? "Ενεργοποίηση ήχων" : "Σίγαση ήχων");
+      soundToggleButton.classList.toggle("is-muted", isMuted);
+      soundOnIcon.setAttribute("aria-hidden", String(isMuted));
+      soundOffIcon.setAttribute("aria-hidden", String(!isMuted));
+    }
+
+    function syncMutedState() {
+      const isMuted = getMutedState();
+      updateSoundButton(isMuted);
+      activityFrame.contentWindow?.postMessage({ type: "set-muted", muted: isMuted }, "*");
+    }
+
+    function getFocusableElements(container) {
+      return Array.from(
+        container.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hidden && element.offsetParent !== null);
+    }
+
+    function openModal(modal, trigger) {
+      activeModal = modal;
+      modalReturnFocus = trigger;
+      modal.hidden = false;
+      const focusables = getFocusableElements(modal);
+      (focusables[0] || modal).focus();
+    }
+
+    function closeModal(modal) {
+      modal.hidden = true;
+      if (activeModal === modal) {
+        activeModal = null;
+      }
+      if (modalReturnFocus) {
+        modalReturnFocus.focus();
+        modalReturnFocus = null;
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (!activeModal) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal(activeModal);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusableElements(activeModal);
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    [guideModal, infoModal].forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal(modal);
+        }
+      });
+    });
+
+    openGuideButton.addEventListener("click", () => openModal(guideModal, openGuideButton));
+    openInfoButton.addEventListener("click", () => openModal(infoModal, openInfoButton));
+    closeGuideButton.addEventListener("click", () => closeModal(guideModal));
+    closeInfoButton.addEventListener("click", () => closeModal(infoModal));
+
+    soundToggleButton.addEventListener("click", () => {
+      const nextMuted = !getMutedState();
+      localStorage.setItem(SOUND_PREF_KEY, String(nextMuted));
+      syncMutedState();
+    });
+
+    activityFrame.addEventListener("load", syncMutedState);
+    window.addEventListener("storage", (event) => {
+      if (event.key === SOUND_PREF_KEY) {
+        syncMutedState();
+      }
+    });
+
+    updateSoundButton(getMutedState());
+  </script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./activity.css" />
+  <link rel="stylesheet" href="./buttonstyle.css" />
+  <script src="./app-config.js" defer></script>
+</head>
+<body>
+  <main class="content">
+    <div class="activity-shell">
+      <section class="card quiz-card">
+        <form id="quizForm" class="quiz-form" novalidate>
+          <div class="slides-viewport">
+            <section class="question-card is-active" data-question="q1" data-answer="g" tabindex="-1" aria-labelledby="q1-title">
+              <h2 class="question-title">Η γιορτή είναι</h2>
+              <div class="options-grid">
+                <label class="option-pill">
+                  <input type="radio" name="q1" value="a" />
+                  <span>α. εσωτερικό γεγονός</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q1" value="b" />
+                  <span>β. κοινωνικό γεγονός</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q1" value="g" />
+                  <span>γ. και τα δύο συγχρόνως</span>
+                </label>
+              </div>
+              <div class="question-actions">
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="question-card" data-question="q2" data-answer="a">
+              <h2 class="question-title">Ο χριστιανικός ναός</h2>
+              <div class="options-grid">
+                <label class="option-pill">
+                  <input type="radio" name="q2" value="a" />
+                  <span>α. είναι δημόσιο κτίριο για τις ανάγκες της τοπικής κοινότητας</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q2" value="b" />
+                  <span>β. είναι παράνομη και αντιχριστιανική πρακτική</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q2" value="g" />
+                  <span>γ. είναι πολιτισμικό αγαθό που το συναντάμε μόνο στον χριστιανισμό</span>
+                </label>
+              </div>
+              <div class="question-actions">
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="question-card" data-question="q3" data-answer="b">
+              <h2 class="question-title">Τα πανηγύρια</h2>
+              <div class="options-grid">
+                <label class="option-pill">
+                  <input type="radio" name="q3" value="a" />
+                  <span>α. συναντιούνται μόνο στα νησιά της Ελλάδας</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q3" value="b" />
+                  <span>β. γίνονται σε όλες τις περιοχές της Ελλάδας</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q3" value="g" />
+                  <span>γ. δεν γίνονται πια σήμερα</span>
+                </label>
+              </div>
+              <div class="question-actions">
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="question-card" data-question="q4" data-answer="g">
+              <h2 class="question-title">Η ενσυναίσθηση (το να μπω στη θέση του άλλου)</h2>
+              <div class="options-grid">
+                <label class="option-pill">
+                  <input type="radio" name="q4" value="a" />
+                  <span>α. δεν χρειάζεται στην κοινωνική μας ζωή</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q4" value="b" />
+                  <span>β. δεν έχει καμία σχέση με τη γιορτή</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q4" value="g" />
+                  <span>γ. μας βοηθά να συνυπάρξουμε</span>
+                </label>
+              </div>
+              <div class="question-actions">
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="question-card" data-question="q5" data-answer="b">
+              <h2 class="question-title">Η ενασχόληση με τα κοινά</h2>
+              <div class="options-grid">
+                <label class="option-pill">
+                  <input type="radio" name="q5" value="a" />
+                  <span>α. αποτελεί ενδιαφέρον μόνο κάποιων εκλεκτών</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q5" value="b" />
+                  <span>β. είναι καθήκον και δικαίωμα όλων</span>
+                </label>
+                <label class="option-pill">
+                  <input type="radio" name="q5" value="g" />
+                  <span>γ. δεν απασχολεί τον κόσμο σήμερα</span>
+                </label>
+              </div>
+              <div class="question-actions">
+                <p class="feedback" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section id="results" class="results-panel" hidden aria-live="polite">
+              <p class="results-label">Αποτελέσματα</p>
+              <h2 id="scoreTitle" class="results-title" tabindex="-1">0 / 5</h2>
+              <p id="scoreText" class="results-text"></p>
+              <p id="scoreFeedback" class="results-message"></p>
+              <div id="resultsList" class="results-list"></div>
+            </section>
+          </div>
+
+          <div class="controls">
+            <div class="controls-left">
+              <button type="button" class="action-button secondary-button" id="prevButton">Προηγούμενη</button>
+              <button type="button" class="action-button question-check-button" id="checkButton">Έλεγχος</button>
+            </div>
+            <div class="slide-indicators" id="indicators" aria-hidden="true"></div>
+            <div class="controls-right">
+              <button type="button" class="action-button primary-button" id="nextButton">Επόμενη</button>
+              <button type="submit" class="action-button primary-button submit-button" id="submitButton" hidden>Αποτελέσματα</button>
+            </div>
+            <div class="controls-full" id="resultsControls" hidden>
+              <button type="button" class="action-button results-retry-button" id="retryButton">Προσπάθησε ξανά</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <audio id="soundClick" preload="auto" src="./sounds/click.wav"></audio>
+  <audio id="soundNavigate" preload="auto" src="./sounds/navigate.wav"></audio>
+  <audio id="soundCorrect" preload="auto" src="./sounds/correct.wav"></audio>
+  <audio id="soundWrong" preload="auto" src="./sounds/wrong.wav"></audio>
+  <audio id="soundResults" preload="auto" src="./sounds/results.wav"></audio>
+
+  <div id="resultDetailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="resultDetailTitle" hidden>
+    <div class="modal-content result-detail-content">
+      <button type="button" class="close-button" id="resultDetailClose" aria-label="Κλείσιμο λεπτομερειών">
+        <svg viewBox="0 0 24 22" width="28" height="28" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+      <div class="result-detail-layout">
+        <h3 id="resultDetailTitle" class="result-detail-title" tabindex="-1">Λεπτομέρειες ερώτησης</h3>
+        <div class="result-detail-block result-detail-block-status">
+          <p id="resultDetailStatus" class="result-detail-status"></p>
+        </div>
+        <div class="result-detail-block result-detail-block-answer">
+          <p id="resultDetailAnswer" class="result-detail-answer"></p>
+        </div>
+        <div class="result-detail-block result-detail-block-feedback">
+          <p id="resultDetailText" class="result-detail-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const feedbackMap = {
+      q1: {
+        a: "Λάθος. Η γιορτή δεν είναι μόνο προσωπική υπόθεση.",
+        b: "Μερικώς σωστό, αλλά λείπει η προσωπική διάσταση της γιορτής.",
+        g: "Σωστά. Η γιορτή έχει και προσωπικό και κοινωνικό χαρακτήρα."
+      },
+      q2: {
+        a: "Σωστά. Ο ναός είναι χώρος ζωής και αναφοράς για την κοινότητα.",
+        b: "Λάθος. Η πρόταση αυτή δεν ανταποκρίνεται στον ρόλο του χριστιανικού ναού.",
+        g: "Λάθος. Ο ναός είναι σημαντικό πολιτισμικό αγαθό, αλλά όχι αποκλειστικά με αυτόν τον τρόπο."
+      },
+      q3: {
+        a: "Λάθος. Τα πανηγύρια δεν περιορίζονται μόνο στα νησιά.",
+        b: "Σωστά. Τα πανηγύρια γίνονται σε πολλές περιοχές της Ελλάδας.",
+        g: "Λάθος. Τα πανηγύρια συνεχίζουν να γίνονται και σήμερα."
+      },
+      q4: {
+        a: "Λάθος. Η ενσυναίσθηση είναι πολύ σημαντική για την κοινωνική ζωή.",
+        b: "Λάθος. Η ενσυναίσθηση σχετίζεται άμεσα με τη συνύπαρξη.",
+        g: "Σωστά. Η ενσυναίσθηση μας βοηθά να συνυπάρχουμε."
+      },
+      q5: {
+        a: "Λάθος. Η συμμετοχή στα κοινά δεν αφορά μόνο λίγους.",
+        b: "Σωστά. Η ενασχόληση με τα κοινά είναι δικαίωμα και ευθύνη όλων.",
+        g: "Λάθος. Η ενασχόληση με τα κοινά παραμένει σημαντική."
+      }
+    };
+
+    const form = document.getElementById("quizForm");
+    const cards = Array.from(document.querySelectorAll(".question-card"));
+    const resultPanel = document.getElementById("results");
+    const prevButton = document.getElementById("prevButton");
+    const checkButton = document.getElementById("checkButton");
+    const nextButton = document.getElementById("nextButton");
+    const submitButton = document.getElementById("submitButton");
+    const retryButton = document.getElementById("retryButton");
+    const resultsControls = document.getElementById("resultsControls");
+    const indicators = document.getElementById("indicators");
+    const scoreTitle = document.getElementById("scoreTitle");
+    const scoreText = document.getElementById("scoreText");
+    const scoreFeedback = document.getElementById("scoreFeedback");
+    const resultsList = document.getElementById("resultsList");
+    const quizCard = document.querySelector(".quiz-card");
+    const resultDetailModal = document.getElementById("resultDetailModal");
+    const resultDetailClose = document.getElementById("resultDetailClose");
+    const resultDetailTitle = document.getElementById("resultDetailTitle");
+    const resultDetailStatus = document.getElementById("resultDetailStatus");
+    const resultDetailAnswer = document.getElementById("resultDetailAnswer");
+    const resultDetailText = document.getElementById("resultDetailText");
+    const resultDetailAnswerBlock = resultDetailAnswer.closest(".result-detail-block");
+    const fireworksCanvas = document.getElementById("fireworksCanvas");
+    const fireworksContext = fireworksCanvas.getContext("2d");
+    const soundLibrary = {
+      click: document.getElementById("soundClick"),
+      navigate: document.getElementById("soundNavigate"),
+      correct: document.getElementById("soundCorrect"),
+      wrong: document.getElementById("soundWrong"),
+      results: document.getElementById("soundResults")
+    };
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const SOUND_PREF_KEY = "ask1_sound_muted";
+    let currentIndex = -1;
+    let lastResultTrigger = null;
+    let isSlideTransitioning = false;
+    let isResultsTransitioning = false;
+    let fireworksFrame = 0;
+    let fireworksTimer = 0;
+    let fireworksBursts = [];
+    let isMuted = localStorage.getItem(SOUND_PREF_KEY) === "true";
+    let detailModalReturnFocus = null;
+
+    cards.forEach((card, index) => {
+      const title = card.querySelector(".question-title");
+      const optionsGrid = card.querySelector(".options-grid");
+      const feedback = card.querySelector(".feedback");
+      const inputs = Array.from(card.querySelectorAll('input[type="radio"]'));
+
+      if (title && !title.id) {
+        title.id = `question-title-${index + 1}`;
+      }
+
+      if (feedback && !feedback.id) {
+        feedback.id = `question-feedback-${index + 1}`;
+      }
+
+      card.setAttribute("tabindex", "-1");
+      card.setAttribute("role", "group");
+      if (title?.id) {
+        card.setAttribute("aria-labelledby", title.id);
+      }
+
+      if (feedback?.id) {
+        inputs.forEach((input) => {
+          input.setAttribute("aria-describedby", feedback.id);
+        });
+      }
+    });
+
+    function playSound(name, volume = 1) {
+      if (isMuted) return;
+      const source = soundLibrary[name];
+      if (!source) return;
+
+      try {
+        const sound = source.cloneNode();
+        sound.volume = Math.max(0, Math.min(1, volume));
+        sound.play().catch(() => {});
+      } catch (_) {
+        // Ignore autoplay or media errors; sounds are decorative.
+      }
+    }
+
+    function stopAllSounds() {
+      Object.values(soundLibrary).forEach((sound) => {
+        if (!sound) return;
+        try {
+          sound.pause();
+          sound.currentTime = 0;
+        } catch (_) {
+          // Ignore media reset errors.
+        }
+      });
+    }
+
+    function getFocusableElements(container) {
+      return Array.from(
+        container.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hidden && element.offsetParent !== null);
+    }
+
+    window.addEventListener("message", (event) => {
+      if (event.data?.type === "set-muted") {
+        isMuted = Boolean(event.data.muted);
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === SOUND_PREF_KEY) {
+        isMuted = event.newValue === "true";
+      }
+    });
+
+    function resizeFireworksCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      fireworksCanvas.width = window.innerWidth * ratio;
+      fireworksCanvas.height = window.innerHeight * ratio;
+      fireworksCanvas.style.width = `${window.innerWidth}px`;
+      fireworksCanvas.style.height = `${window.innerHeight}px`;
+      fireworksContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function createBurst(x, y) {
+      const palette = ["#60a5fa", "#f97316", "#22c55e", "#facc15", "#f472b6"];
+      const particles = [];
+      for (let index = 0; index < 26; index += 1) {
+        const angle = (Math.PI * 2 * index) / 26 + (Math.random() * 0.35);
+        const speed = 2.2 + Math.random() * 3.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.1,
+          alpha: 1,
+          size: 2 + Math.random() * 2.6,
+          color: palette[index % palette.length]
+        });
+      }
+      fireworksBursts.push(particles);
+    }
+
+    function stopFireworks() {
+      if (fireworksFrame) {
+        cancelAnimationFrame(fireworksFrame);
+      }
+      if (fireworksTimer) {
+        clearTimeout(fireworksTimer);
+      }
+      fireworksFrame = 0;
+      fireworksTimer = 0;
+      fireworksBursts = [];
+      fireworksContext.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      fireworksCanvas.classList.remove("is-active");
+    }
+
+    function animateFireworks() {
+      fireworksContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      fireworksBursts = fireworksBursts
+        .map((burst) => burst.filter((particle) => particle.alpha > 0.02))
+        .filter((burst) => burst.length > 0);
+
+      fireworksBursts.forEach((burst) => {
+        burst.forEach((particle) => {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += 0.035;
+          particle.alpha *= 0.972;
+          fireworksContext.globalAlpha = particle.alpha;
+          fireworksContext.fillStyle = particle.color;
+          fireworksContext.beginPath();
+          fireworksContext.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          fireworksContext.fill();
+        });
+      });
+
+      fireworksContext.globalAlpha = 1;
+
+      if (fireworksBursts.length > 0) {
+        fireworksFrame = requestAnimationFrame(animateFireworks);
+      } else {
+        stopFireworks();
+      }
+    }
+
+    function startFireworks() {
+      if (prefersReducedMotion.matches) return;
+      stopFireworks();
+      resizeFireworksCanvas();
+      fireworksCanvas.classList.add("is-active");
+      createBurst(window.innerWidth * 0.28, window.innerHeight * 0.32);
+      createBurst(window.innerWidth * 0.72, window.innerHeight * 0.26);
+      createBurst(window.innerWidth * 0.52, window.innerHeight * 0.18);
+      fireworksFrame = requestAnimationFrame(animateFireworks);
+      fireworksTimer = window.setTimeout(() => {
+        createBurst(window.innerWidth * 0.2, window.innerHeight * 0.22);
+        createBurst(window.innerWidth * 0.82, window.innerHeight * 0.36);
+      }, 420);
+    }
+
+    cards.forEach((_, index) => {
+      const dot = document.createElement("span");
+      dot.className = "indicator";
+      if (index === 0) {
+        dot.classList.add("is-active");
+      }
+      indicators.appendChild(dot);
+    });
+
+    const indicatorDots = Array.from(indicators.children);
+
+    function getOverallMessage(score, total) {
+      if (score === total) return "Εξαιρετικά. Έχεις κατανοήσει πολύ καλά το περιεχόμενο.";
+      if (score >= total - 1) return "Πολύ καλή προσπάθεια. Έχεις καταλάβει σχεδόν όλα τα βασικά σημεία.";
+      if (score >= Math.ceil(total / 2)) return "Καλή προσπάθεια. Δες ξανά τις ανατροφοδοτήσεις και ξαναπροσπάθησε.";
+      return "Χρειάζεται μία ακόμη ματιά στο υλικό. Οι ανατροφοδοτήσεις θα σε βοηθήσουν.";
+    }
+
+    function formatFeedbackText(text) {
+      if (text.startsWith("Σωστά.")) {
+        return `<strong>Σωστά.</strong>${text.slice("Σωστά.".length)}`;
+      }
+      if (text.startsWith("Λάθος.")) {
+        return `<strong>Λάθος.</strong>${text.slice("Λάθος.".length)}`;
+      }
+      return text;
+    }
+
+    function getAnswerText(questionName, value) {
+      const input = document.querySelector(`input[name="${questionName}"][value="${value}"]`);
+      const optionText = input?.closest(".option-pill")?.querySelector("span")?.textContent?.trim();
+      return optionText || "";
+    }
+
+    function openResultDetail(detail, triggerButton) {
+      lastResultTrigger = triggerButton;
+      detailModalReturnFocus = triggerButton;
+      resultDetailTitle.textContent = `Ερώτηση ${detail.index}`;
+      resultDetailStatus.className = `result-detail-status ${detail.tone}`;
+      resultDetailStatus.innerHTML = `<strong>${detail.status}</strong>`;
+      resultDetailAnswer.innerHTML = detail.answer;
+      resultDetailAnswer.style.display = detail.answer ? "block" : "none";
+      resultDetailAnswerBlock.style.display = detail.answer ? "block" : "none";
+      resultDetailText.innerHTML = detail.feedback;
+      resultDetailModal.hidden = false;
+      resultDetailTitle.focus();
+    }
+
+    function closeResultDetail() {
+      resultDetailModal.hidden = true;
+      if (detailModalReturnFocus) {
+        detailModalReturnFocus.focus();
+        detailModalReturnFocus = null;
+      } else if (lastResultTrigger) {
+        lastResultTrigger.focus();
+      }
+    }
+
+    function updateFeedback(card, shouldReveal = false, options = {}) {
+      const { silent = false } = options;
+      const questionName = card.dataset.question;
+      const correctAnswer = card.dataset.answer;
+      const selected = form.querySelector(`input[name="${questionName}"]:checked`);
+      const feedback = card.querySelector(".feedback");
+      const inputs = Array.from(card.querySelectorAll(`input[name="${questionName}"]`));
+
+      card.classList.remove("is-correct", "is-wrong", "is-unanswered");
+      card.dataset.checked = shouldReveal ? "true" : (card.dataset.checked || "false");
+
+      if (!selected) {
+        feedback.textContent = shouldReveal ? "Διάλεξε μία απάντηση." : "";
+        if (shouldReveal) {
+          card.classList.add("is-unanswered");
+          card.dataset.checked = "true";
+          if (!silent) {
+            playSound("click", 0.45);
+          }
+        }
+        return;
+      }
+
+      if (!shouldReveal) {
+        feedback.textContent = "";
+        return;
+      }
+
+      feedback.textContent = feedbackMap[questionName][selected.value];
+      card.dataset.checked = "true";
+      card.dataset.locked = "true";
+      inputs.forEach((input) => {
+        input.disabled = true;
+      });
+
+      if (selected.value === correctAnswer) {
+        card.classList.add("is-correct");
+        if (!silent) {
+          playSound("correct", 0.5);
+        }
+      } else {
+        card.classList.add("is-wrong");
+        if (!silent) {
+          playSound("wrong", 0.45);
+        }
+      }
+    }
+
+    function resetQuiz() {
+      stopFireworks();
+      const continueReset = () => {
+        form.reset();
+        cards.forEach((card) => {
+          card.classList.remove("is-correct", "is-wrong", "is-unanswered", "is-active");
+          card.dataset.checked = "false";
+          card.dataset.locked = "false";
+          card.querySelector(".feedback").textContent = "";
+          card.querySelectorAll('input[type="radio"]').forEach((input) => {
+            input.disabled = false;
+          });
+        });
+        resultsList.innerHTML = "";
+        quizCard.classList.remove("results-mode");
+        resultPanel.hidden = true;
+        resultsControls.hidden = true;
+        resultPanel.classList.remove("is-visible");
+        resultsControls.classList.remove("is-visible");
+        closeResultDetail();
+        setActiveSlide(0);
+        cards[0]?.focus();
+      };
+
+      if (!resultPanel.hidden) {
+        isResultsTransitioning = true;
+        resultPanel.classList.remove("is-visible");
+        resultsControls.classList.remove("is-visible");
+        window.setTimeout(() => {
+          isResultsTransitioning = false;
+          continueReset();
+        }, 240);
+        return;
+      }
+
+      continueReset();
+    }
+
+    function setActiveSlide(index, direction = 0) {
+      if (isSlideTransitioning || index === currentIndex || index < 0 || index >= cards.length) {
+        return;
+      }
+
+      const previousIndex = currentIndex;
+      const previousCard = cards[previousIndex];
+      const nextCard = cards[index];
+
+      if (!nextCard) return;
+
+      if (direction !== 0 && previousCard) {
+        isSlideTransitioning = true;
+        previousCard.classList.remove("is-entering-from-right", "is-entering-from-left");
+        previousCard.classList.add(direction > 0 ? "is-exiting-to-left" : "is-exiting-to-right");
+        nextCard.classList.add("is-active", direction > 0 ? "is-entering-from-right" : "is-entering-from-left");
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            nextCard.classList.remove("is-entering-from-right", "is-entering-from-left");
+          });
+        });
+
+        window.setTimeout(() => {
+          previousCard.classList.remove("is-active", "is-exiting-to-left", "is-exiting-to-right");
+          isSlideTransitioning = false;
+          nextCard.focus({ preventScroll: true });
+        }, 240);
+      } else {
+        cards.forEach((card, cardIndex) => {
+          card.classList.toggle("is-active", cardIndex === index);
+          card.classList.remove(
+            "is-entering-from-right",
+            "is-entering-from-left",
+            "is-exiting-to-left",
+            "is-exiting-to-right"
+          );
+        });
+      }
+
+      currentIndex = index;
+
+      indicatorDots.forEach((dot, dotIndex) => {
+        dot.classList.toggle("is-active", dotIndex === index);
+      });
+
+      prevButton.disabled = index === 0;
+      checkButton.disabled = cards[index]?.dataset.locked === "true";
+      nextButton.hidden = index === cards.length - 1;
+      submitButton.hidden = index !== cards.length - 1;
+      if (!isResultsTransitioning) {
+        quizCard.classList.remove("results-mode");
+        resultPanel.hidden = true;
+        resultsControls.hidden = true;
+        resultPanel.classList.remove("is-visible");
+        resultsControls.classList.remove("is-visible");
+      }
+    }
+
+    function renderResults() {
+      stopFireworks();
+      let score = 0;
+      let answered = 0;
+      const details = [];
+
+      cards.forEach((card, index) => {
+        const questionName = card.dataset.question;
+        const correctAnswer = card.dataset.answer;
+        const selected = form.querySelector(`input[name="${questionName}"]:checked`);
+
+        if (selected) {
+          answered += 1;
+        }
+
+        if (selected && selected.value === correctAnswer) {
+          score += 1;
+        }
+
+        const status = selected
+          ? selected.value === correctAnswer
+            ? "Σωστή"
+            : "Χρειάζεται διόρθωση"
+          : "Χωρίς απάντηση";
+
+        const text = selected
+          ? feedbackMap[questionName][selected.value]
+          : "Δεν δόθηκε απάντηση σε αυτή την ερώτηση.";
+
+        details.push({
+          index: index + 1,
+          status,
+          tone: selected && selected.value === correctAnswer ? "ok" : "review",
+          answer: selected
+            ? `Η απάντησή σου: <strong>${getAnswerText(questionName, selected.value)}</strong>`
+            : "",
+          feedback: formatFeedbackText(text)
+        });
+      });
+
+      scoreTitle.textContent = `${score} / ${cards.length}`;
+      scoreText.textContent = answered === cards.length
+        ? "Ολοκλήρωσες την άσκηση."
+        : "Υπάρχουν ερωτήσεις χωρίς απάντηση.";
+      scoreFeedback.textContent = getOverallMessage(score, cards.length);
+      resultsList.innerHTML = details.map((detail) => `
+        <button
+          type="button"
+          class="result-item result-item-button ${detail.tone}"
+          data-result-index="${detail.index}"
+          aria-label="Ερώτηση ${detail.index}: ${detail.status}"
+        >
+          Ερώτηση ${detail.index}
+        </button>
+      `).join("");
+      cards.forEach((card) => {
+        card.classList.remove("is-active");
+      });
+      quizCard.classList.add("results-mode");
+      nextButton.hidden = true;
+      submitButton.hidden = true;
+      resultPanel.hidden = false;
+      resultsControls.hidden = false;
+      resultPanel.classList.remove("is-visible");
+      resultsControls.classList.remove("is-visible");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          resultPanel.classList.add("is-visible");
+          resultsControls.classList.add("is-visible");
+          scoreTitle.focus();
+        });
+      });
+
+      stopAllSounds();
+      startFireworks();
+      playSound("results", 0.22);
+
+      Array.from(resultsList.querySelectorAll(".result-item-button")).forEach((button) => {
+        button.addEventListener("click", () => {
+          playSound("click", 0.38);
+          const detail = details[Number(button.dataset.resultIndex) - 1];
+          if (detail) {
+            openResultDetail(detail, button);
+          }
+        });
+      });
+    }
+
+    form.addEventListener("change", (event) => {
+      const card = event.target.closest(".question-card");
+      if (!card) return;
+      if (card.dataset.locked === "true") return;
+      card.classList.remove("is-correct", "is-wrong", "is-unanswered");
+      card.dataset.checked = "false";
+      card.querySelector(".feedback").textContent = "";
+      if (card.classList.contains("is-active")) {
+        checkButton.disabled = false;
+      }
+    });
+
+    form.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+
+      const target = event.target;
+      const isAllowedButton =
+        target instanceof HTMLButtonElement ||
+        target.closest("button");
+
+      if (!isAllowedButton) {
+        event.preventDefault();
+      }
+    });
+
+    checkButton.addEventListener("click", () => {
+      const card = cards[currentIndex];
+      if (!card) return;
+      playSound("click", 0.35);
+      updateFeedback(card, true);
+      checkButton.disabled = card.dataset.locked === "true";
+    });
+
+    prevButton.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        playSound("navigate", 0.35);
+        setActiveSlide(currentIndex - 1, -1);
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (currentIndex < cards.length - 1) {
+        playSound("navigate", 0.35);
+        setActiveSlide(currentIndex + 1, 1);
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      cards.forEach((card) => updateFeedback(card, true, { silent: true }));
+      renderResults();
+    });
+
+    retryButton.addEventListener("click", () => {
+      playSound("click", 0.35);
+      resetQuiz();
+    });
+    resultDetailModal.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab" || resultDetailModal.hidden) return;
+
+      const focusables = getFocusableElements(resultDetailModal);
+      if (!focusables.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+    resultDetailClose.addEventListener("click", closeResultDetail);
+    resultDetailModal.addEventListener("click", (event) => {
+      if (event.target === resultDetailModal) {
+        closeResultDetail();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !resultDetailModal.hidden) {
+        closeResultDetail();
+      }
+    });
+    window.addEventListener("resize", resizeFireworksCanvas);
+    resizeFireworksCanvas();
+
+    setActiveSlide(0);
+  </script>
+</body>
+</html>

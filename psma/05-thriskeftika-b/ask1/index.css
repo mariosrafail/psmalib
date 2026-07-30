@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'Noto Sans';
+	src: url('./public/fonts/NotoSans-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('./public/fonts/NotoSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+html {
+  height: 100%;
+  font-family: 'Noto Sans', sans-serif;
+	background-color: #eef3ff;
+}
+
+body
+{
+	margin: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	overflow: hidden;
+	min-height: 100vh;
+	align-items: center;
+	flex-direction: column;
+	justify-content: flex-start;
+	background-color: #eef3ff;
+}
+
+*{
+	box-sizing: inherit;
+}
+	
+.bar {
+	flex: 0 0 auto;
+	width: 100%;
+	height: 60px;
+	display: flex;
+	z-index: 10;
+	position: fixed;
+	justify-content: center;
+	background-color: #3d45aa;
+	align-items: center;
+}
+
+.header-left {
+  position: absolute;
+  top: 50%;
+  left: clamp(6px, 1vw, 12px);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+h1 {
+  color: white;
+  margin: 0 auto;
+  width: min(60%, calc(100% - 150px));
+  height: auto;
+  text-align: center;
+  font-size: clamp(14px, 1vw + 0.72rem, 24px);
+  line-height: clamp(18px, 1.2vw + 0.9rem, 30px);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.maintext {
+  width: 90%;
+  font-size: clamp(16px, 2.2vw, 24px);
+  margin: 0 auto;
+  padding-top: 80px;
+}
+
+.myclass {
+	width: min(100%, calc((100vh - 60px) * 16 / 9), 1280px);
+	margin-top: 60px;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	max-height: calc(100vh - 60px);
+	border: none;
+	display: block;
+}
