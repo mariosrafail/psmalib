@@ -4,7 +4,8 @@
   "private": true,
   "description": "Στατική βιβλιοθήκη ΨΜΑ για Netlify με αυτόματη καταλογογράφηση φακέλων και ZIP.",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "sync": "node scripts/sync-nextcloud.mjs",
+    "build": "npm run sync && node scripts/build.mjs",
     "dev": "npm run build && node scripts/serve.mjs"
   },
   "engines": {

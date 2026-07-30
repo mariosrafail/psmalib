@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const sourceDir = path.join(root, 'psma');
+const remoteSourceDir = path.join(root, '.remote-psma');
+const sourceDir = fs.existsSync(remoteSourceDir) ? remoteSourceDir : path.join(root, 'psma');
 const siteDir = path.join(root, 'site');
 const distDir = path.join(root, 'dist');
 const distPsma = path.join(distDir, 'psma');

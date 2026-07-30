@@ -1,6 +1,6 @@
 # Βιβλιοθήκη ΨΜΑ για Netlify
 
-Στατική online πλατφόρμα που δημιουργεί αυτόματα κατάλογο ΨΜΑ σε κάθε push/build. Δεν χρειάζεται βάση δεδομένων ή χειροκίνητη καταχώριση.
+Στατική online πλατφόρμα που δημιουργεί αυτόματα κατάλογο ΨΜΑ από δημόσιο φάκελο Nextcloud. Δεν χρειάζεται βάση δεδομένων, χειροκίνητη καταχώριση ή push για κάθε νέο ΨΜΑ.
 
 ## Οι 6 ενότητες
 
@@ -30,7 +30,7 @@ psma/
 - **ολόκληρο ZIP**, αρκεί να περιέχει `index.html`, ή
 - **αποσυμπιεσμένο φάκελο**, αρκεί να περιέχει `index.html` και τα assets του.
 
-Στο επόμενο `git push`, το Netlify εκτελεί το build, αποσυμπιέζει τα ZIP, εντοπίζει τα `index.html` και ανανεώνει το `catalog.json`.
+Στο επόμενο προγραμματισμένο Netlify build, το project συγχρονίζει τον online φάκελο, αποσυμπιέζει τα ZIP, εντοπίζει τα `index.html` και ανανεώνει το `catalog.json`.
 
 > Τα ZIP δεν ανοίγουν απευθείας από browser. Η αποσυμπίεσή τους γίνεται αυτόματα κατά το Netlify build.
 
@@ -77,15 +77,23 @@ npm run dev
 
 Η δοκιμαστική διεύθυνση εμφανίζεται στο terminal, συνήθως `http://localhost:4173`.
 
-## Ανέβασμα στο Netlify μέσω GitHub
+## Αυτόματη ενημέρωση από Nextcloud
 
-1. Δημιούργησε repository και ανέβασε όλα τα αρχεία του project.
-2. Στο Netlify επίλεξε **Add new site → Import an existing project**.
-3. Σύνδεσε το repository.
-4. Οι ρυθμίσεις διαβάζονται αυτόματα από το `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-5. Κάθε νέο push ανανεώνει αυτόματα τη βιβλιοθήκη.
+Η online πηγή είναι το δημόσιο share:
+
+`https://nextcloud.stinis.ddns.net/s/xByqJcNorN4fyef`
+
+Το `npm run build` εκτελεί πρώτα το `scripts/sync-nextcloud.mjs`, το οποίο διαβάζει αναδρομικά τον φάκελο μέσω WebDAV. Το Netlify εκτελεί ωριαία τη function `refresh-site`, η οποία ζητά νέο production build μέσω build hook.
+
+Στις μεταβλητές περιβάλλοντος του Netlify πρέπει να οριστεί:
+
+- `NETLIFY_BUILD_HOOK_URL`: το build hook του production branch.
+
+Προαιρετικά μπορεί να οριστεί διαφορετική πηγή με:
+
+- `NEXTCLOUD_SHARE_URL`: URL άλλου δημόσιου Nextcloud folder share.
+
+Push απαιτείται μόνο όταν αλλάζει ο κώδικας. Για νέο ΨΜΑ αρκεί η προσθήκη του στον online φάκελο.
 
 ## Σημαντικές σημειώσεις
 
