@@ -85,6 +85,8 @@ npm run dev
 
 Το `npm run build` εκτελεί πρώτα το `scripts/sync-nextcloud.mjs`, το οποίο διαβάζει αναδρομικά τον φάκελο μέσω WebDAV. Το Netlify εκτελεί ωριαία τη function `refresh-site`, η οποία ζητά νέο production build μέσω build hook.
 
+Τα online ΨΜΑ αποθηκεύονται μόνο σε προσωρινό φάκελο του συστήματος κατά το build και δεν αντιγράφονται μέσα στο project ή στο GitHub repository.
+
 Στις μεταβλητές περιβάλλοντος του Netlify πρέπει να οριστεί:
 
 - `NETLIFY_BUILD_HOOK_URL`: το build hook του production branch.

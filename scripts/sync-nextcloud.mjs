@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const destination = path.join(root, '.remote-psma');
-const staging = path.join(root, `.remote-psma.tmp-${process.pid}`);
+const destination = path.join(os.tmpdir(), 'psmalib-remote-psma');
+const staging = path.join(os.tmpdir(), `psmalib-remote-psma.tmp-${process.pid}`);
 const defaultShareUrl = 'https://nextcloud.stinis.ddns.net/s/xByqJcNorN4fyef';
 const shareUrl = new URL(process.env.NEXTCLOUD_SHARE_URL || defaultShareUrl);
 const shareToken = shareUrl.pathname.split('/').filter(Boolean).at(-1);

@@ -2,11 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const remoteSourceDir = path.join(root, '.remote-psma');
+const remoteSourceDir = path.join(os.tmpdir(), 'psmalib-remote-psma');
 const sourceDir = fs.existsSync(remoteSourceDir) ? remoteSourceDir : path.join(root, 'psma');
 const siteDir = path.join(root, 'site');
 const distDir = path.join(root, 'dist');

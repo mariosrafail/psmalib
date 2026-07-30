@@ -1,6 +1,5 @@
 node_modules/
 dist/
-.remote-psma/
 .netlify/
 .DS_Store
 Thumbs.db
