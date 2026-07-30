@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f32">
+  <meta name="description" content="Βιβλιοθήκη Ψηφιακών Μαθησιακών Αντικειμένων Λυκείου">
+  <title>Βιβλιοθήκη ΨΜΑ</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Μετάβαση στον κατάλογο</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Αρχική βιβλιοθήκης ΨΜΑ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56" role="img">
+            <path d="M10 13.5C10 10.46 12.46 8 15.5 8H27v35H15.5A5.5 5.5 0 0 0 10 48.5v-35Z"/>
+            <path d="M46 13.5C46 10.46 43.54 8 40.5 8H29v35h11.5A5.5 5.5 0 0 1 46 48.5v-35Z"/>
+            <path class="brand-spark" d="m28 13 2.2 5.8L36 21l-5.8 2.2L28 29l-2.2-5.8L20 21l5.8-2.2L28 13Z"/>
+          </svg>
+        </span>
+        <span>
+          <strong>Βιβλιοθήκη ΨΜΑ</strong>
+          <small>Λύκειο · Ψηφιακά μαθησιακά αντικείμενα</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Εναλλαγή χρωματικού θέματος" title="Εναλλαγή θέματος">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.9-.1-1.34A7 7 0 0 1 13.34 3.1C12.9 3.04 12.46 3 12 3Z"/></svg>
+        </button>
+        <button class="help-button" id="helpButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-6v.01M9.1 9a3 3 0 1 1 4.83 2.37C12.72 12.3 12 12.76 12 14"/></svg>
+          <span>Οδηγίες</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="pageTitle">
+        <div class="hero-copy">
+          <span class="eyebrow">Ενιαίος κατάλογος</span>
+          <h1 id="pageTitle">Όλα τα ΨΜΑ, σε ένα σημείο.</h1>
+          <p>Αναζήτησε ανά τίτλο, μάθημα, τάξη, βιβλίο ή ετικέτα και άνοιξε κάθε δραστηριότητα απευθείας.</p>
+        </div>
+        <div class="hero-stat" aria-label="Συνολικός αριθμός ΨΜΑ">
+          <span id="totalCount">0</span>
+          <small>διαθέσιμα ΨΜΑ</small>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Αναζήτηση και φίλτρα">
+        <div class="search-panel">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z"/></svg>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Αναζήτηση τίτλου, βιβλίου ή ετικέτας…">
+            <kbd>Ctrl K</kbd>
+          </label>
+
+          <div class="filters" aria-label="Φίλτρα καταλόγου">
+            <label>
+              <span>Μάθημα</span>
+              <select id="subjectFilter">
+                <option value="all">Όλα τα μαθήματα</option>
+                <option value="Νεοελληνική Λογοτεχνία">Νεοελληνική Λογοτεχνία</option>
+                <option value="Νεοελληνική Γλώσσα">Νεοελληνική Γλώσσα</option>
+                <option value="Θρησκευτικά">Θρησκευτικά</option>
+              </select>
+            </label>
+            <label>
+              <span>Τάξη</span>
+              <select id="gradeFilter">
+                <option value="all">Β΄ και Γ΄ Λυκείου</option>
+                <option value="Β΄ Λυκείου">Β΄ Λυκείου</option>
+                <option value="Γ΄ Λυκείου">Γ΄ Λυκείου</option>
+              </select>
+            </label>
+            <label>
+              <span>Βιβλίο</span>
+              <select id="bookFilter">
+                <option value="all">Όλα τα βιβλία</option>
+              </select>
+            </label>
+            <label>
+              <span>Ταξινόμηση</span>
+              <select id="sortFilter">
+                <option value="title-asc">Τίτλος Α–Ω</option>
+                <option value="title-desc">Τίτλος Ω–Α</option>
+                <option value="newest">Πιο πρόσφατα</option>
+                <option value="category">Ανά ενότητα</option>
+              </select>
+            </label>
+            <button class="reset-filters" id="resetFilters" type="button">Καθαρισμός</button>
+          </div>
+        </div>
+
+        <nav class="category-tabs" id="categoryTabs" aria-label="Έξι ενότητες βιβλιοθήκης"></nav>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="resultsTitle">
+        <div class="catalog-heading">
+          <div>
+            <span class="section-kicker">Κατάλογος</span>
+            <h2 id="resultsTitle">Όλα τα μαθησιακά αντικείμενα</h2>
+          </div>
+          <p id="resultsCount" role="status" aria-live="polite">0 αποτελέσματα</p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M13 17a6 6 0 0 1 6-6h34a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V17Z"/><path d="M23 26h26M23 36h19M23 46h14"/></svg>
+          <h3>Δεν βρέθηκαν ΨΜΑ</h3>
+          <p>Δοκίμασε διαφορετική αναζήτηση ή αφαίρεσε κάποιο φίλτρο.</p>
+          <button type="button" id="emptyReset">Εμφάνιση όλων</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Βιβλιοθήκη ΨΜΑ · Νεοελληνική Λογοτεχνία, Νεοελληνική Γλώσσα και Θρησκευτικά Β΄–Γ΄ Λυκείου</p>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+  <dialog class="viewer-dialog" id="viewerDialog" aria-labelledby="viewerTitle">
+    <div class="viewer-shell">
+      <header class="viewer-header">
+        <div>
+          <span id="viewerMeta"></span>
+          <h2 id="viewerTitle">ΨΜΑ</h2>
+        </div>
+        <div class="viewer-actions">
+          <button id="fullscreenViewer" type="button" title="Πλήρης οθόνη" aria-label="Πλήρης οθόνη">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+          </button>
+          <a id="newTabLink" href="#" target="_blank" rel="noopener" title="Άνοιγμα σε νέα καρτέλα" aria-label="Άνοιγμα σε νέα καρτέλα">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <button id="closeViewer" class="close-viewer" type="button" aria-label="Κλείσιμο προβολής">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="viewer-stage">
+        <div class="viewer-loader" id="viewerLoader"><span></span><p>Φόρτωση ΨΜΑ…</p></div>
+        <iframe id="viewerFrame" title="Προβολή ψηφιακού μαθησιακού αντικειμένου" allow="fullscreen" loading="eager"></iframe>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="info-card">
+      <button class="dialog-x" id="closeHelp" type="button" aria-label="Κλείσιμο οδηγιών">×</button>
+      <span class="eyebrow">Οδηγίες χρήσης</span>
+      <h2 id="helpTitle">Πώς λειτουργεί η βιβλιοθήκη</h2>
+      <ol>
+        <li>Χρησιμοποίησε την αναζήτηση ή τα φίλτρα μαθήματος, τάξης και βιβλίου.</li>
+        <li>Πάτησε <strong>Άνοιγμα</strong> για προβολή μέσα στην πλατφόρμα.</li>
+        <li>Το εικονίδιο εξωτερικού συνδέσμου ανοίγει το ΨΜΑ σε ξεχωριστή καρτέλα.</li>
+        <li>Οι προτιμήσεις θέματος και τα αγαπημένα αποθηκεύονται μόνο στον browser σου.</li>
+      </ol>
+      <p class="info-note">Η πλατφόρμα ενημερώνεται αυτόματα σε κάθε Netlify build από τα περιεχόμενα του φακέλου <code>psma/</code>.</p>
+    </div>
+  </dialog>
+
+  <template id="cardTemplate">
+    <article class="psma-card">
+      <div class="card-accent"></div>
+      <div class="card-topline">
+        <span class="category-badge"></span>
+        <button class="favorite-button" type="button" aria-label="Προσθήκη στα αγαπημένα" title="Αγαπημένο">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.8 13.7a4.8 4.8 0 0 1 6.8-6.8l.4.4.4-.4a4.8 4.8 0 1 1 6.8 6.8L12 20.5Z"/></svg>
+        </button>
+      </div>
+      <div class="card-content">
+        <p class="card-book"></p>
+        <h3></h3>
+        <p class="card-description"></p>
+        <div class="tag-list"></div>
+      </div>
+      <div class="card-footer">
+        <span class="card-version"></span>
+        <div class="card-actions">
+          <a class="external-link" target="_blank" rel="noopener" aria-label="Άνοιγμα σε νέα καρτέλα" title="Νέα καρτέλα">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3l-9 9M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+          </a>
+          <button class="open-button" type="button">Άνοιγμα</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

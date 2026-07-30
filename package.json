@@ -1,0 +1,13 @@
+{
+  "name": "psma-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Στατική βιβλιοθήκη ΨΜΑ για Netlify με αυτόματη καταλογογράφηση φακέλων και ZIP.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
