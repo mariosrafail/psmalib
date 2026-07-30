@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Σεφέρης φωτογραφία</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main id="mainView" aria-labelledby="main-title" aria-describedby="screen-reader-help">
+    <div id="app-content">
+      <p id="screen-reader-help" class="visually-hidden">Οδηγίες προσβάσιμου χειρισμού: Χρησιμοποίησε το πλήκτρο Tab για μετάβαση στα διαδραστικά στοιχεία και Enter ή κενό για ενεργοποίηση. Στα αναδυόμενα παράθυρα χρησιμοποίησε Tab και Shift μαζί με Tab για μετακίνηση και Escape για κλείσιμο.</p>
+      <header class="app-header">
+        <div class="title-region"><h1 id="main-title" class="itemTitle">Σεφέρης φωτογραφία</h1></div>
+        <nav class="nav-region" aria-label="Πληροφορίες μαθησιακού αντικειμένου">
+          <button class="info-toggle" type="button" aria-label="Άνοιγμα στοιχείων μαθησιακού αντικειμένου" aria-haspopup="dialog" aria-controls="info-modal" aria-expanded="false" aria-describedby="screen-reader-help"><span aria-hidden="true">i</span></button>
+        </nav>
+      </header>
+
+      <section class="content-area" aria-label="Φωτογραφία και οδηγία προς τους μαθητές">
+        <div class="content-shell with-instruction">
+          <figure class="photo-panel">
+            <button class="photo-open" type="button" aria-label="Άνοιγμα μεγεθυμένης φωτογραφίας" aria-haspopup="dialog" aria-controls="photo-modal" aria-expanded="false" aria-describedby="photo-description screen-reader-help">
+              <img class="main-photo" src="assets/img/photo.jpg" alt="Ασπρόμαυρο πορτρέτο του νεαρού Γιώργου Σεφέρη με σκούρο κοστούμι, λευκό πουκάμισο και γραβάτα.">
+            </button>
+            <p id="photo-description" class="visually-hidden">Ασπρόμαυρο κατακόρυφο πορτρέτο του νεαρού Γιώργου Σεφέρη. Κοιτάζει προς τον φωτογραφικό φακό με ουδέτερη έκφραση. Έχει σκούρα μαλλιά και φορά σκούρο κοστούμι, λευκό πουκάμισο και σκούρα γραβάτα. Το φόντο είναι σκούρο και χωρίς διακριτές λεπτομέρειες.</p>
+            
+          </figure>
+          <article class="observation-card" aria-label="Οδηγία προς τους μαθητές">
+          <p class="instruction-text">Να παρατηρήσεις με προσοχή τη φωτογραφία του Γιώργου Σεφέρη. Να την περιγράψεις με όσες περισσότερες λεπτομέρειες μπορείς. Τι πιστεύεις ότι θα έκανε αμέσως μετά τη φωτογράφιση αυτή;</p>
+        </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="photo-modal" class="modal-layer" aria-labelledby="photo-modal-title" aria-describedby="photo-modal-description" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+      <div class="modal-backdrop" data-close-photo></div>
+      <div class="photo-modal-window" role="document">
+        <button class="modal-close" type="button" aria-label="Κλείσιμο μεγεθυμένης φωτογραφίας" data-close-photo><span aria-hidden="true">×</span></button>
+        <h2 id="photo-modal-title" class="visually-hidden">Μεγεθυμένη φωτογραφία: Σεφέρης φωτογραφία</h2>
+        <p id="photo-modal-description" class="visually-hidden">Ασπρόμαυρο κατακόρυφο πορτρέτο του νεαρού Γιώργου Σεφέρη. Κοιτάζει προς τον φωτογραφικό φακό με ουδέτερη έκφραση. Έχει σκούρα μαλλιά και φορά σκούρο κοστούμι, λευκό πουκάμισο και σκούρα γραβάτα. Το φόντο είναι σκούρο και χωρίς διακριτές λεπτομέρειες.</p>
+        <img src="assets/img/photo.jpg" alt="Ασπρόμαυρο πορτρέτο του νεαρού Γιώργου Σεφέρη με σκούρο κοστούμι, λευκό πουκάμισο και γραβάτα.">
+      </div>
+    </section>
+
+    <section id="info-modal" class="modal-layer" aria-labelledby="info-title" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-window" role="document">
+        <button class="modal-close" type="button" aria-label="Κλείσιμο πληροφοριών" data-close-modal><span aria-hidden="true">×</span></button>
+        <div class="info-card">
+          <h2 id="info-title" class="pageTitle"><strong>Στοιχεία μαθησιακού αντικειμένου</strong></h2>
+          <img class="espa-logo" src="assets/img/espa.jpeg" alt="ΕΣΠΑ 2021-2027, με τη συγχρηματοδότηση της Ευρωπαϊκής Ένωσης">
+          <div class="credits-text">
+            <p>
+              <i>Το παρόν αναπτύχθηκε στο πλαίσιο της Πράξης «Συγγραφή, Αξιολόγηση και Ένταξη διδακτικών βιβλίων στο Μητρώο Διδακτικών Βιβλίων και στην Ψηφιακή Βιβλιοθήκη Διδακτικών Βιβλίων» με κωδικό ΟΠΣ (MIS) 6010165, του Προγράμματος «Ανθρώπινο Δυναμικό και Κοινωνική Συνοχή 2021-2027» που υλοποιείται από το Ινστιτούτο Εκπαιδευτικής Πολιτικής και συγχρηματοδοτείται από το Ευρωπαϊκό Κοινωνικό Ταμείο.</i><br><br>
+              <span class="object-title"><b>Τίτλος μαθησιακού αντικειμένου:</b> Σεφέρης φωτογραφία</span><br>
+              <span class="course-line">Νεοελληνική Λογοτεχνία (Β΄ Λυκείου - Γενικής Παιδείας)</span>
+              <span class="credits-block"><span class="credits-heading"><b>Συντελεστές</b></span><br>
+              <b>Δημιουργία:</b> Αλεξία-Φωτεινή Σταμούλη<br>
+<b>Ανάπτυξη / τεχνική υλοποίηση:</b> Μάριος Ραφαήλ Στίνης</span>
+              <span class="source-block"><b>Πηγή φωτογραφίας:</b> <a class="source-link" href="https://en.wikipedia.org/wiki/File:George_Seferis.JPG" target="_blank" rel="noopener noreferrer" aria-label="George Seferis, ανοίγει σε νέα καρτέλα">George Seferis<span class="visually-hidden">, ανοίγει σε νέα καρτέλα</span></a></span>
+              <br><br><b>Έκδοση:</b> 1.0 &nbsp;&nbsp;&nbsp;&nbsp; <b>Ημερομηνία:</b> 10/07/2026
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
