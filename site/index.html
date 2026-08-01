@@ -13,32 +13,6 @@
   <a class="skip-link" href="#catalog">Μετάβαση στον κατάλογο</a>
 
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Αρχική βιβλιοθήκης ΨΜΑ">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 56 56" role="img">
-            <path d="M10 13.5C10 10.46 12.46 8 15.5 8H27v35H15.5A5.5 5.5 0 0 0 10 48.5v-35Z"/>
-            <path d="M46 13.5C46 10.46 43.54 8 40.5 8H29v35h11.5A5.5 5.5 0 0 1 46 48.5v-35Z"/>
-            <path class="brand-spark" d="m28 13 2.2 5.8L36 21l-5.8 2.2L28 29l-2.2-5.8L20 21l5.8-2.2L28 13Z"/>
-          </svg>
-        </span>
-        <span>
-          <strong>Βιβλιοθήκη ΨΜΑ</strong>
-          <small>Λύκειο · Ψηφιακά μαθησιακά αντικείμενα</small>
-        </span>
-      </a>
-
-      <div class="topbar-actions">
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Εναλλαγή χρωματικού θέματος" title="Εναλλαγή θέματος">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.9-.1-1.34A7 7 0 0 1 13.34 3.1C12.9 3.04 12.46 3 12 3Z"/></svg>
-        </button>
-        <button class="help-button" id="helpButton" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0-6v.01M9.1 9a3 3 0 1 1 4.83 2.37C12.72 12.3 12 12.76 12 14"/></svg>
-          <span>Οδηγίες</span>
-        </button>
-      </div>
-    </header>
-
     <main>
 
       <section class="workspace" aria-label="Αναζήτηση και φίλτρα">
@@ -143,21 +117,6 @@
         <div class="viewer-loader" id="viewerLoader"><span></span><p>Φόρτωση ΨΜΑ…</p></div>
         <iframe id="viewerFrame" title="Προβολή ψηφιακού μαθησιακού αντικειμένου" allow="fullscreen" loading="eager"></iframe>
       </div>
-    </div>
-  </dialog>
-
-  <dialog class="info-dialog" id="helpDialog" aria-labelledby="helpTitle">
-    <div class="info-card">
-      <button class="dialog-x" id="closeHelp" type="button" aria-label="Κλείσιμο οδηγιών">×</button>
-      <span class="eyebrow">Οδηγίες χρήσης</span>
-      <h2 id="helpTitle">Πώς λειτουργεί η βιβλιοθήκη</h2>
-      <ol>
-        <li>Χρησιμοποίησε την αναζήτηση ή τα φίλτρα μαθήματος, τάξης και βιβλίου.</li>
-        <li>Πάτησε <strong>Άνοιγμα</strong> για προβολή μέσα στην πλατφόρμα.</li>
-        <li>Το εικονίδιο εξωτερικού συνδέσμου ανοίγει το ΨΜΑ σε ξεχωριστή καρτέλα.</li>
-        <li>Οι προτιμήσεις θέματος και τα αγαπημένα αποθηκεύονται μόνο στον browser σου.</li>
-      </ol>
-      <p class="info-note">Η πλατφόρμα ενημερώνεται αυτόματα σε κάθε Netlify build από τα περιεχόμενα του φακέλου <code>psma/</code>.</p>
     </div>
   </dialog>
 

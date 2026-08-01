@@ -22,10 +22,6 @@ const els = {
   results: document.querySelector('#resultsCount'),
   resultsTitle: document.querySelector('#resultsTitle'),
   template: document.querySelector('#cardTemplate'),
-  theme: document.querySelector('#themeToggle'),
-  helpButton: document.querySelector('#helpButton'),
-  helpDialog: document.querySelector('#helpDialog'),
-  closeHelp: document.querySelector('#closeHelp'),
   viewer: document.querySelector('#viewerDialog'),
   frame: document.querySelector('#viewerFrame'),
   viewerTitle: document.querySelector('#viewerTitle'),
@@ -239,17 +235,6 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
 }
 
-function setupTheme() {
-  const saved = localStorage.getItem('psma-theme');
-  const initial = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.dataset.theme = initial;
-  els.theme.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('psma-theme', next);
-  });
-}
-
 async function loadCatalog() {
   try {
     const response = await fetch(`catalog.json?v=${Date.now()}`, { cache: 'no-store' });
@@ -282,9 +267,6 @@ async function loadCatalog() {
 });
 els.reset.addEventListener('click', resetFilters);
 els.emptyReset.addEventListener('click', resetFilters);
-els.helpButton.addEventListener('click', () => els.helpDialog.showModal());
-els.closeHelp.addEventListener('click', () => els.helpDialog.close());
-els.helpDialog.addEventListener('click', event => { if (event.target === els.helpDialog) els.helpDialog.close(); });
 els.closeViewer.addEventListener('click', () => closeViewer());
 els.viewer.addEventListener('cancel', event => { event.preventDefault(); closeViewer(); });
 els.frame.addEventListener('load', () => { if (els.frame.src !== 'about:blank') els.viewerLoader.hidden = true; });
@@ -305,5 +287,4 @@ window.addEventListener('keydown', event => {
   }
 });
 
-setupTheme();
 loadCatalog();
