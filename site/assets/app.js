@@ -29,8 +29,7 @@ const els = {
   viewerLoader: document.querySelector('#viewerLoader'),
   closeViewer: document.querySelector('#closeViewer'),
   fullscreen: document.querySelector('#fullscreenViewer'),
-  newTab: document.querySelector('#newTabLink'),
-  buildStamp: document.querySelector('#buildStamp')
+  newTab: document.querySelector('#newTabLink')
 };
 
 const state = {
@@ -242,7 +241,6 @@ async function loadCatalog() {
     const catalog = await response.json();
     state.items = Array.isArray(catalog.items) ? catalog.items : [];
     els.total.textContent = String(state.items.length);
-    els.buildStamp.textContent = catalog.generatedAt ? `Ενημέρωση: ${new Intl.DateTimeFormat('el-GR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(catalog.generatedAt))}` : '';
     renderTabs();
     updateBookOptions();
     render();
